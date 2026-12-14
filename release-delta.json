@@ -1,6 +1,12 @@
 {
   "region": "kitakyushu",
   "baseline_manifest_sha256": "bd2c10c4eaa441d2aed6c2ac8434da390f2fcec748cd08f79f5e97d5d71c821f",
-  "approval_ref": "Existing published 2026-12-14 output; zero content changes; verification only",
-  "updates": []
+  "approval_ref": "2026-12-14 owner requests PA speaker batch31 preview and public verification only; no production deployment",
+  "updates": [
+    {
+      "path": "instruments/pa-speakers/index.html",
+      "old_sha256": "c6baa84fc4dd0337ec0f5c331517bbf28ce10b4f0e613bd2064aa404e38bf2e9",
+      "new_sha256": "797e0dc9863674adb4a0dd7d57e2fd57d7cb673d4cca261f00350f71f0418499"
+    }
+  ]
 }
