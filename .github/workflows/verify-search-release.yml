@@ -1,0 +1,13 @@
+name: Search release browser verification (no production authorization)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-search-release.yml']
+permissions:
+  contents: read
+jobs:
+  check-only:
+    uses: ./.github/workflows/search-release.yml
+    with:
+      candidate_revision: '59e4ca972d8675b4e5c32f616539b6ae202abd58'
+      candidate_sha256: '27fb8ee5875a74b056f45c1620ead2379bb554b586e24548390d05e93437232c'
