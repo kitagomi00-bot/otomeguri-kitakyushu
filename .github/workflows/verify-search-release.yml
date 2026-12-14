@@ -9,5 +9,5 @@ jobs:
   check-only:
     uses: ./.github/workflows/search-release.yml
     with:
-      candidate_revision: '59e4ca972d8675b4e5c32f616539b6ae202abd58'
-      candidate_sha256: '27fb8ee5875a74b056f45c1620ead2379bb554b586e24548390d05e93437232c'
+      candidate_revision: '9968ddf80f70015fa870366113637a5be68bf000'
+      candidate_sha256: '9d98a771752253f1d1a907b9ccda0bc3ae59a4558802de90be44858f5586b07e'
