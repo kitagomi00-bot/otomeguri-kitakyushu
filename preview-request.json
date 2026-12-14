@@ -1,0 +1,7 @@
+{
+  "region": "kitakyushu",
+  "revision": "59e4ca972d8675b4e5c32f616539b6ae202abd58",
+  "zip_sha256": "27fb8ee5875a74b056f45c1620ead2379bb554b586e24548390d05e93437232c",
+  "approve_preview": true,
+  "approval_ref": "2026-12-14 owner requests preview automation; existing already-public unchanged content only; no production deployment"
+}
