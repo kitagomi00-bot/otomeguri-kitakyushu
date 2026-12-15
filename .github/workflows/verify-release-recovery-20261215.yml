@@ -1,0 +1,126 @@
+name: Recovery readiness audit 2026-12-15 (read only)
+# Historical fixed-version audit; no deployment or rollback operation.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/verify-release-recovery-20261215.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'kitagomi00-bot/otomeguri-kitakyushu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c6c10f303dd9d2d7f3a3c259209e5b6e5e175d1d'
+          path: control
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '6125db130ef36bd8966d82e9df7042bf3c5dd562'
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: '9968ddf80f70015fa870366113637a5be68bf000'
+          path: candidate
+          persist-credentials: false
+      - name: Reconstruct both preserved versions without credentials
+        env:
+          REGION: 'kitakyushu'
+          EXPECTED_ZIP: '9d98a771752253f1d1a907b9ccda0bc3ae59a4558802de90be44858f5586b07e'
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD)" = '9968ddf80f70015fa870366113637a5be68bf000'
+          digest=$(sha256sum candidate/release-delta.json | cut -d' ' -f1)
+          python3 control/release-tools/rebuild_public_delta.py --region "$REGION" --baseline baseline/otomeguri_kitakyushu_20261214_review_only.zip --candidate candidate --delta-sha256 "$digest" --output "$RUNNER_TEMP/recovered-latest.zip"
+          python3 - <<'PY'
+          import hashlib,json,os,sys,zipfile
+          from pathlib import Path
+          sys.path.insert(0,'control/release-tools')
+          from rebuild_public_delta import reconstruct
+          def sha(b): return hashlib.sha256(b).hexdigest()
+          root=Path(os.environ['RUNNER_TEMP'])
+          region=os.environ['REGION']
+          old=reconstruct(region,Path('baseline/otomeguri_kitakyushu_20261214_review_only.zip'))
+          z=root/'recovered-latest.zip'
+          assert sha(z.read_bytes())==os.environ['EXPECTED_ZIP']
+          with zipfile.ZipFile(z) as f:
+              new={n:f.read(n) for n in f.namelist()}
+          changed='instruments/pa-speakers/index.html'
+          assert len(old)==len(new)==502 and old.keys()==new.keys()
+          assert {n for n in old if old[n]!=new[n]}=={changed}
+          assert sha(old[changed])=='c6baa84fc4dd0337ec0f5c331517bbf28ce10b4f0e613bd2064aa404e38bf2e9'
+          assert sha(new[changed])=='797e0dc9863674adb4a0dd7d57e2fd57d7cb673d4cca261f00350f71f0418499'
+          keys=['index.html','contact/index.html',changed,'robots.txt','sitemap.xml']
+          (root/'recovery-hashes.json').write_text(json.dumps({v:{n:sha(files[n]) for n in keys} for v,files in [('old',old),('new',new)]}))
+          print('PASS: old and latest reproducible; 502 paths, only approved PA speaker HTML differs.')
+          PY
+      - name: Verify old and latest production deployments and live bytes (GET only)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,re,time
+          from pathlib import Path
+          from urllib.request import Request,build_opener,HTTPRedirectHandler
+          from urllib.parse import urlsplit
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=build_opener(NoRedirect())
+          project='otomeguri-kitakyushu'
+          account=os.environ['CLOUDFLARE_ACCOUNT_ID']
+          token=os.environ['CLOUDFLARE_API_TOKEN']
+          assert re.fullmatch('[a-fA-F0-9]{32}',account) and token
+          api='https://api.cloudflare.com/client/v4/accounts/'+account+'/pages/projects/'+project
+          def get(suffix=''):
+              req=Request(api+suffix,headers={'Authorization':'Bearer '+token},method='GET')
+              with opener.open(req,timeout=20) as r: d=json.load(r)
+              assert d.get('success') is True
+              return d['result']
+          def production():
+              p=get()
+              assert p['name']==project and p.get('source') is None and p['production_branch']=='main'
+              return p['canonical_deployment']['id']
+          def deployment(id):
+              assert re.fullmatch('[a-f0-9-]{36}',id)
+              d=get('/deployments/'+id)
+              assert d['id']==id and d['environment']=='production' and d['latest_stage']['status']=='success'
+              u=urlsplit(d['url'])
+              assert u.scheme=='https' and u.hostname and u.hostname.endswith('.'+project+'.pages.dev') and u.netloc==u.hostname and u.path in ('','/') and not u.query and not u.fragment
+              return 'https://'+u.hostname
+          latest_id=production()
+          old_id='5b60b442-2e9c-40d0-8437-88a3cd0d1f42'
+          assert latest_id!=old_id
+          old_url=deployment(old_id)
+          new_url=deployment(latest_id)
+          assert new_url=='https://03d405fd.otomeguri-kitakyushu.pages.dev'
+          print('OLD_DEPLOYMENT_ID:',old_id,flush=True)
+          print('OLD_DEPLOYMENT_URL:',old_url,flush=True)
+          print('LATEST_DEPLOYMENT_ID:',latest_id,flush=True)
+          print('LATEST_DEPLOYMENT_URL:',new_url,flush=True)
+          hashes=json.loads((Path(os.environ['RUNNER_TEMP'])/'recovery-hashes.json').read_text())
+          def verify(label,origin,expected):
+              for n,h in expected.items():
+                  path='/'+(n[:-10] if n.endswith('index.html') else n)
+                  for attempt in range(3):
+                      try:
+                          req=Request(origin+path,headers={'User-Agent':'otomeguri-release-verification/1.0','Accept-Encoding':'identity'},method='GET')
+                          with opener.open(req,timeout=20) as r:
+                              assert r.status==200 and hashlib.sha256(r.read()).hexdigest()==h
+                          break
+                      except Exception:
+                          if attempt==2: raise
+                          time.sleep(2)
+                  print(label,path,'PASS',flush=True)
+          verify('old immutable',old_url,hashes['old'])
+          verify('latest immutable',new_url,hashes['new'])
+          verify('live latest','https://kitakyushu.otomeguri-kaitori.com',hashes['new'])
+          assert production()==latest_id
+          print('PASS: old and latest successful production deployments preserved; live latest unchanged.')
+          print('GET only. No rollback, deployment, build, or DNS change.')
+          PY
