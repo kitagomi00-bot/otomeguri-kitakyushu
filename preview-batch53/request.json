@@ -1,0 +1,9 @@
+{
+  "region": "kitakyushu",
+  "source_revision": "788c2527f3cac64959d17ce919c4cd182cf2fc4d",
+  "approve_preview": true,
+  "approve_production": false,
+  "approval_ref": "2026-12-16 JST owner explicitly requested latest Safari preview update, not production",
+  "delta_sha256": "5b5b0d6428f6b8ac5d328f89fdba99cded774fe67974e74d8308ab5c71474702",
+  "manifest_sha256": "8317782c52b8e09b07a7696720cb803526ea7c2b29c441180f1de669e995036a"
+}
