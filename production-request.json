@@ -3,6 +3,6 @@
   "revision": "6a76360adae8583414fa209251add050e7dc7ea0",
   "zip_sha256": "b72d558de462c734ab2a40f91852d8784f1e2cc44574e63554c2894cc9e8807f",
   "approve_production": false,
-  "expected_prior_deployment_id": "03d405fd-86f2-48f4-a616-149602af792a",
-  "approval_ref": "Completed verified production release; no new production deployment approved. Exact current deployment UUID receipt pending; previous UUID retained only as rollback reference."
+  "expected_prior_deployment_id": "fc280244-f3f0-4329-86e8-8a211519a0f0",
+  "approval_ref": "Completed verified release; no new production deployment approved."
 }
