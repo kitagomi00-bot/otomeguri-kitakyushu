@@ -3,8 +3,8 @@
   "baseline_revision": "9968ddf80f70015fa870366113637a5be68bf000",
   "baseline_zip_sha256": "9d98a771752253f1d1a907b9ccda0bc3ae59a4558802de90be44858f5586b07e",
   "baseline_deployment_id": "03d405fd-86f2-48f4-a616-149602af792a",
-  "candidate_revision": "3706a033830eb23efed7f1cfa69eb3fbe4a37f17",
-  "candidate_zip_sha256": "b0c4f0d72b3a81f4e059fb0d7698e711918246acff29967676c98f3748527f43",
+  "candidate_revision": "6a76360adae8583414fa209251add050e7dc7ea0",
+  "candidate_zip_sha256": "b72d558de462c734ab2a40f91852d8784f1e2cc44574e63554c2894cc9e8807f",
   "allowed_changed_routes": [
     {
       "route": "/guides/amps/marshall-dsl20cr-dsl40cr-buyback/",
