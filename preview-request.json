@@ -1,7 +1,7 @@
 {
   "region": "kitakyushu",
-  "revision": "9968ddf80f70015fa870366113637a5be68bf000",
-  "zip_sha256": "9d98a771752253f1d1a907b9ccda0bc3ae59a4558802de90be44858f5586b07e",
+  "revision": "3706a033830eb23efed7f1cfa69eb3fbe4a37f17",
+  "zip_sha256": "b0c4f0d72b3a81f4e059fb0d7698e711918246acff29967676c98f3748527f43",
   "approve_preview": true,
-  "approval_ref": "2026-12-14 owner requests PA speaker batch31 preview and public verification only; no production deployment"
+  "approval_ref": "2026-12-23 owner approved eight regional duplicate-remediation pages per region for public preview and verification only; no production deployment"
 }
