@@ -1,12 +1,52 @@
 {
   "region": "kitakyushu",
   "baseline_manifest_sha256": "bd2c10c4eaa441d2aed6c2ac8434da390f2fcec748cd08f79f5e97d5d71c821f",
-  "approval_ref": "2026-12-14 owner requests PA speaker batch31 preview and public verification only; no production deployment",
+  "approval_ref": "2026-12-23 owner approved eight regional duplicate-remediation pages per region for public preview and verification only; no production deployment",
   "updates": [
     {
       "path": "instruments/pa-speakers/index.html",
       "old_sha256": "c6baa84fc4dd0337ec0f5c331517bbf28ce10b4f0e613bd2064aa404e38bf2e9",
       "new_sha256": "797e0dc9863674adb4a0dd7d57e2fd57d7cb673d4cca261f00350f71f0418499"
+    },
+    {
+      "path": "models/boss-gt-1000core-buyback-model-guide/index.html",
+      "old_sha256": "05877c8102142d1067947c1cc28967e239d9d90094cd4630db2fe00df6c25069",
+      "new_sha256": "69524f8542fc1efa86b86491ca471e2636e785d697b6982a69419c04713c9a73"
+    },
+    {
+      "path": "guides/effects/boss-rc505mkii-buyback/index.html",
+      "old_sha256": "314c8acc7d700df3a19e428787705ba2d4c46d551b554fcb3ae0e7d454444b71",
+      "new_sha256": "9dfa0e412f262998514cafddcde02e26e749af0ffd0041a8375f76505331cf60"
+    },
+    {
+      "path": "instruments/speaker-cabinets/index.html",
+      "old_sha256": "dc3479a51d4d67a7c4b9f4f72e4390b2a0944b2a9673bf83124e594eac01eeb3",
+      "new_sha256": "e72b8458c2a110f3ffac568e8a27048ba7871afbba002c1573a819d23657ca3d"
+    },
+    {
+      "path": "instruments/mic-preamps/index.html",
+      "old_sha256": "e4dd2cf370a2a7e11a052e74c88b4c8e99698d4c0daa036986800664aa59748e",
+      "new_sha256": "0397c29099bb86fbc6c52fb9379c2137592ec4e4e36a692adda8e9c082404df7"
+    },
+    {
+      "path": "guides/amps/marshall-dsl20cr-dsl40cr-buyback/index.html",
+      "old_sha256": "377add8ed9e616e5374b7bad8db65e05d048759ed33362402d30e2baef741cdc",
+      "new_sha256": "96e2372f0bb4f10aaa5eb6cca488e356b437eb6664f91fd5f959a1c6cff3d839"
+    },
+    {
+      "path": "guides/dj/pioneer-ddj-flx6-gt-buyback/index.html",
+      "old_sha256": "525e86d8c9db5fea25ff0ff76e46c6dd01e31ca9c485f7f0292ddb6f59a7c546",
+      "new_sha256": "db70dfdca5eb0611191c4a3be27be4593c8c528d2a86d05ee4cf7bc87bc35772"
+    },
+    {
+      "path": "guides/comparisons/djm-750mk2-vs-mg12xu-dj-pa-mixer-difference-buyback/index.html",
+      "old_sha256": "b07571dbf0dcb2295232e75df6a678272c44c91fbdcab25f3f64d56d90da2d12",
+      "new_sha256": "0c52485b0ae31fa6ab6a0328d56b08626660ff7a0a80a7adebeca54cbd29e36a"
+    },
+    {
+      "path": "guides/wind/yamaha-yfl212-yfl312-buyback/index.html",
+      "old_sha256": "f2e66070ff236637b685a415238196723d91559bc1a70f1de556eea41a7bd56b",
+      "new_sha256": "d180c3fa9874494440b7e711f61d8f91aef3b24b2450aaa25c3e004ecd139df9"
     }
   ]
 }
