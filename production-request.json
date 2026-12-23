@@ -2,7 +2,7 @@
   "region": "kitakyushu",
   "revision": "6a76360adae8583414fa209251add050e7dc7ea0",
   "zip_sha256": "b72d558de462c734ab2a40f91852d8784f1e2cc44574e63554c2894cc9e8807f",
-  "approve_production": true,
+  "approve_production": false,
   "expected_prior_deployment_id": "03d405fd-86f2-48f4-a616-149602af792a",
-  "approval_ref": "2026-12-23 owner explicitly approved only eight duplicate-remediation pages in each region after correcting GT-1000CORE wording and verifying; no intake or new pages; automatic deployment only after all gates pass"
+  "approval_ref": "Completed verified production release; no new production deployment approved. Exact current deployment UUID receipt pending; previous UUID retained only as rollback reference."
 }
