@@ -1,7 +1,7 @@
 {
   "region": "kitakyushu",
-  "revision": "6a76360adae8583414fa209251add050e7dc7ea0",
-  "zip_sha256": "b72d558de462c734ab2a40f91852d8784f1e2cc44574e63554c2894cc9e8807f",
+  "revision": "6a4fadbd3688c56c8e39c69ed61228323f1ab556",
+  "zip_sha256": "9e66484a5f34ca7eb3e19367adccffe2987d764615f115fbf28d5d9a313cdf94",
   "approve_preview": true,
-  "approval_ref": "2026-12-23 owner approved corrected eight-page regional candidate after verification; previous preview verified, correction text only"
+  "approval_ref": "2026-12-24 owner approved B74 homepage-only transfer and noindex preview/browser verification; production NOT approved"
 }
