@@ -1,8 +1,8 @@
 {
   "region": "kitakyushu",
-  "revision": "bd55811c2f71084e6712c51eb1085862e084f3e8",
-  "zip_sha256": "d65adda8aa61815fecd8b50678870da8016788d45df61b3d354c3642e8a8b206",
-  "approve_production": false,
+  "revision": "8cca14070f3a2f1a05d3f41b461e294478221e5e",
+  "zip_sha256": "9d396d68f743fb0999f35a0aa88015f109e8ca02864336e0ebcf2700e3b58959",
+  "approve_production": true,
   "expected_prior_deployment_id": "fe1e6b22-c454-4f04-b463-183f925ee395",
-  "approval_ref": "Completed verified B79 release; no new production deployment approved."
+  "approval_ref": "2026-12-26 owner: 'もうやった事は反映してあとはGoogleの巡回を待つ' and 'はいじゃあ進めて' to explicitly listed B82–85 consolidation, checks, then production update of both regions. Deploy only after required gated tests pass."
 }
