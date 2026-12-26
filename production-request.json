@@ -1,8 +1,8 @@
 {
   "region": "kitakyushu",
-  "revision": "6a76360adae8583414fa209251add050e7dc7ea0",
-  "zip_sha256": "b72d558de462c734ab2a40f91852d8784f1e2cc44574e63554c2894cc9e8807f",
-  "approve_production": false,
+  "revision": "bd55811c2f71084e6712c51eb1085862e084f3e8",
+  "zip_sha256": "d65adda8aa61815fecd8b50678870da8016788d45df61b3d354c3642e8a8b206",
+  "approve_production": true,
   "expected_prior_deployment_id": "fc280244-f3f0-4329-86e8-8a211519a0f0",
-  "approval_ref": "B79 first public check failed on obsolete homepage selector; deploy skipped; closed to prior verified production."
+  "approval_ref": "2026-12-26 owner approved B78 exact candidate; first public check had only obsolete homepage-search locator failures and deploy was skipped. Corrected test selector, same candidate SHA; authorized original production update."
 }
