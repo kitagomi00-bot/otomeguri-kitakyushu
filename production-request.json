@@ -3,6 +3,6 @@
   "revision": "8cca14070f3a2f1a05d3f41b461e294478221e5e",
   "zip_sha256": "9d396d68f743fb0999f35a0aa88015f109e8ca02864336e0ebcf2700e3b58959",
   "approve_production": false,
-  "expected_prior_deployment_id": "fe1e6b22-c454-4f04-b463-183f925ee395",
-  "approval_ref": "Completed B86 verified release; no new production deployment approved."
+  "expected_prior_deployment_id": "8567cad4-f937-462a-8925-5d74826174e1",
+  "approval_ref": "B86 verified live; receipt 51910604205; no new production deployment approved."
 }
